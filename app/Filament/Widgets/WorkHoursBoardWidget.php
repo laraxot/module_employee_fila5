@@ -26,7 +26,6 @@ use Spatie\QueueableAction\ActionJob;
  */
 class WorkHoursBoardWidget extends XotBaseSchemaWidget
 {
-    protected string $view = 'employee::filament.widgets.work-hours-board';
 
     protected static ?int $sort = 0;
 

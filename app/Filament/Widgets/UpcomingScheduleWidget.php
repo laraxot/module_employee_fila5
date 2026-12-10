@@ -17,7 +17,6 @@ use Override;
  */
 class UpcomingScheduleWidget extends XotBaseSchemaWidget
 {
-    protected string $view = 'employee::filament.widgets.upcoming-schedule-widget';
 
     protected int|string|array $columnSpan = 1;
 

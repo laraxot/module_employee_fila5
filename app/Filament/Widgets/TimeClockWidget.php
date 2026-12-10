@@ -40,7 +40,6 @@ class TimeClockWidget extends XotBaseSchemaWidget
     /**
      * Vista del widget.
      */
-    protected string $view = 'employee::filament.widgets.time-clock-widget';
 
     /**
      * Ordine di visualizzazione (primo widget).

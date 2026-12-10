@@ -16,7 +16,6 @@ use Override;
  */
 class TodoWidget extends XotBaseSchemaWidget
 {
-    protected string $view = 'employee::filament.widgets.todo-widget';
 
     protected int|string|array $columnSpan = 1;
 

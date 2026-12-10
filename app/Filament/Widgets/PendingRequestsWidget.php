@@ -18,7 +18,6 @@ use Override;
  */
 class PendingRequestsWidget extends XotBaseSchemaWidget
 {
-    protected string $view = 'employee::filament.widgets.pending-requests-widget';
 
     protected int|string|array $columnSpan = 1;
 

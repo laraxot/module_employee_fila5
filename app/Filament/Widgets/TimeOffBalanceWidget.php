@@ -16,7 +16,6 @@ use Override;
  */
 class TimeOffBalanceWidget extends XotBaseSchemaWidget
 {
-    protected string $view = 'employee::filament.widgets.time-off-balance-widget';
 
     protected int|string|array $columnSpan = 1;
 

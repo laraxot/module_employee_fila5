@@ -18,7 +18,6 @@ class WorkHoursSummaryWidget extends XotBaseSchemaWidget
 
     protected int|string|array $columnSpan = 1;
 
-    protected string $view = 'employee::filament.widgets.work-hours-summary';
 
     public function getViewData(): array
     {

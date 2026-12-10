@@ -10,7 +10,6 @@ use Modules\Xot\Filament\Pages\XotBasePage;
 
 class WorkHoursPage extends XotBasePage
 {
-    protected string $view = 'employee::filament.pages.work-hours';
 
     /**
      * Header widgets.

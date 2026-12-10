@@ -17,7 +17,6 @@ use Override;
  */
 class TodayPresenceWidget extends XotBaseSchemaWidget
 {
-    protected string $view = 'employee::filament.widgets.today-presence-widget';
 
     protected int|string|array $columnSpan = 1;
 

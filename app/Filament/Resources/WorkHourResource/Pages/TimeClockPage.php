@@ -36,7 +36,6 @@ class TimeClockPage extends XotBasePage implements HasTable
 
     protected static string $resource = WorkHourResource::class;
 
-    protected string $view = 'employee::filament.pages.work-hours';
 
     public function table(Table $table): Table
     {
