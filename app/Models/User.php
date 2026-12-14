@@ -6,7 +6,7 @@ namespace Modules\Employee\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Laravel\Passport\Client;
 use Laravel\Passport\Token;
@@ -67,45 +67,45 @@ use Spatie\ModelStates\HasStatesContract;
  * @property string|null $updated_by
  * @property string|null $created_by
  * @property string|null $deleted_by
- * @property-read Collection<int, Consent> $activeConsents
+ * @property-read EloquentCollection<int, Consent> $activeConsents
  * @property-read int|null $active_consents_count
- * @property-read Collection<int, Activity> $activities
+ * @property-read EloquentCollection<int, Activity> $activities
  * @property-read int|null $activities_count
- * @property-read Collection<int, AuthenticationLog> $authentications
+ * @property-read EloquentCollection<int, AuthenticationLog> $authentications
  * @property-read int|null $authentications_count
- * @property-read Collection<int, Client> $clients
+ * @property-read EloquentCollection<int, Client> $clients
  * @property-read int|null $clients_count
- * @property-read Collection<int, Consent> $consents
+ * @property-read EloquentCollection<int, Consent> $consents
  * @property-read int|null $consents_count
  * @property-read Team|null $currentTeam
  * @property-read TenantUser|Membership|DeviceUser|null $pivot
- * @property-read Collection<int, Device> $devices
+ * @property-read EloquentCollection<int, Device> $devices
  * @property-read int|null $devices_count
- * @property-read Collection<int, User> $all_team_users
+ * @property-read EloquentCollection<int, User> $all_team_users
  * @property-read string $full_name
  * @property-read AuthenticationLog|null $latestAuthentication
  * @property-read MediaCollection<int, Media> $media
  * @property-read int|null $media_count
  * @property-read DatabaseNotificationCollection<int, Notification> $notifications
  * @property-read int|null $notifications_count
- * @property-read Collection<int, Team> $ownedTeams
+ * @property-read EloquentCollection<int, Team> $ownedTeams
  * @property-read int|null $owned_teams_count
- * @property-read Collection<int, Permission> $permissions
+ * @property-read EloquentCollection<int, Permission> $permissions
  * @property-read int|null $permissions_count
  * @property-read ProfileContract|null $profile
- * @property-read Collection<int, Role> $roles
+ * @property-read EloquentCollection<int, Role> $roles
  * @property-read int|null $roles_count
- * @property-read Collection<int, SocialiteUser> $socialiteUsers
+ * @property-read EloquentCollection<int, SocialiteUser> $socialiteUsers
  * @property-read int|null $socialite_users_count
- * @property-read Collection<int, Membership> $teamUsers
+ * @property-read EloquentCollection<int, Membership> $teamUsers
  * @property-read int|null $team_users_count
- * @property-read Collection<int, Team> $teams
+ * @property-read EloquentCollection<int, Team> $teams
  * @property-read int|null $teams_count
- * @property-read Collection<int, Tenant> $tenants
+ * @property-read EloquentCollection<int, Tenant> $tenants
  * @property-read int|null $tenants_count
- * @property-read Collection<int, Token> $tokens
+ * @property-read EloquentCollection<int, Token> $tokens
  * @property-read int|null $tokens_count
- * @property-read Collection<int, Treatment> $treatments
+ * @property-read EloquentCollection<int, Treatment> $treatments
  * @property-read int|null $treatments_count
  *
  * @method static UserFactory factory($count = null, $state = [])

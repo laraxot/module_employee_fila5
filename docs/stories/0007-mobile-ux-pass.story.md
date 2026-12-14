@@ -10,7 +10,7 @@ qmd: "employee mobile ux timbratura time clock widget work hours absence request
 related:
   - ../../../UI/docs/bmad/filament-blueprint.md
   - ../../../UI/docs/table-layout-toggle.md
-  - ../../../UI/docs/stories/mobile-ux-pass.story.md
+  - ../../../UI/docs/stories/0007-mobile-ux-pass.story.md
 ---
 
 # Employee, passata UX mobile
@@ -62,7 +62,7 @@ Studiare e migliorare la UI/UX da telefono (360-430 px) dei flussi del tecnico/d
 
 | Tema | Motivo / decisione che spetta all'utente |
 |------|-------------------------------------------|
-| Nascondere ai dipendenti i campi **Dipendente** e **Stato** nel form di richiesta assenza | **Fatto** in `stories/absence-request-authorization.story.md`. Prima un dipendente poteva impostare la propria richiesta come "Approvata": la policy (`extends UserBasePolicy {}`) negava solo `viewAny`, mentre `create/view/update/delete` non erano scritte e Filament le consente se il metodo manca. Ora campi nascosti ai non gestori, `status`/`user_id` forzati lato server in `CreateAbsenceRequest` e scartati in `EditAbsenceRequest`. |
+| Nascondere ai dipendenti i campi **Dipendente** e **Stato** nel form di richiesta assenza | **Fatto** in `stories/0008-absence-request-authorization.story.md`. Prima un dipendente poteva impostare la propria richiesta come "Approvata": la policy (`extends UserBasePolicy {}`) negava solo `viewAny`, mentre `create/view/update/delete` non erano scritte e Filament le consente se il metodo manca. Ora campi nascosti ai non gestori, `status`/`user_id` forzati lato server in `CreateAbsenceRequest` e scartati in `EditAbsenceRequest`. |
 | Pulsante di timbratura "sticky" in basso (zona del pollice) | Un elemento fisso sul layout Filament (sidebar/topbar, safe-area iOS) tocca lo chrome condiviso (Modules/UI, Modules/Xot). Il pulsante e' stato portato subito sotto l'ora, in alto ma a tutta larghezza. |
 | Orologio al secondo senza richieste (Alpine locale) | Il display e' a minuti; l'orologio del server e' quello registrato. Con 15 s il display puo' restare indietro di <15 s a cavallo del minuto; il toast mostra sempre l'ora registrata. Aggiungere Alpine solo se serve il secondo. |
 | `WorkHoursPage` + `WorkHoursBoardWidget` (viste `work-hours-board.blade.php`, timeline `grid-cols-8`, `min-height:400px`) | La pagina e' gia' rotta indipendentemente dal telefono: `work-hours.blade.php` richiede `$currentStatus`, `$workHoursToday` e `$this->table`, che `WorkHoursPage` non definisce (li definisce solo `TimeClockPage`). Il widget e' montato solo li'. Decidere se eliminare la pagina o allinearla a `TimeClockPage` prima di investire sulla timeline. |

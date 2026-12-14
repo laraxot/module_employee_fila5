@@ -47,7 +47,7 @@ Testi in PHP non toccati: circa 13 chiamate `->label()`, `->placeholder()`, `->t
 
 ## Riferimenti
 
-Metodo e regola completa: [story del tema Two](../../../../Themes/Two/docs/stories/blade-i18n-no-hardcoded-text.story.md); protocollo a cinque elementi: [regola 008](../../../../../docs/wiki/rules/008-translation-5-level-protocol.md). Il dettaglio per file e' nel repo privato di audit.
+Metodo e regola completa: [story del tema Two](../../../../Themes/Two/docs/stories/0006-blade-i18n-no-hardcoded-text.story.md); protocollo a cinque elementi: [regola 008](../../../../../docs/wiki/rules/008-translation-5-level-protocol.md). Il dettaglio per file e' nel repo privato di audit.
 
 ## Seguito: forma delle chiavi
 

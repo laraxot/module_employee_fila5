@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Employee\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\Employee\Database\Factories\PositionFactory;
@@ -22,7 +22,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property bool $is_active
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @property-read Collection<int, Employee> $employees
+ * @property-read EloquentCollection<int, Employee> $employees
  * @property-read int|null $employees_count
  * @property-read ProfileContract|null $creator
  * @property-read ProfileContract|null $deleter

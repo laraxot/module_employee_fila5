@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Employee\Filament\Widgets;
 
 use Filament\Schemas\Components\Component;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Modules\Employee\Models\WorkHour;
@@ -36,7 +36,7 @@ class WorkHoursSummaryWidget extends XotBaseSchemaWidget
         $totalHours = 0.0;
         $dailyHours = [];
 
-        /** @var Collection<int, WorkHour> $workHours */
+        /** @var EloquentCollection<int, WorkHour> $workHours */
         $groupedByDate = $workHours->groupBy(fn (WorkHour $item): string => $item->timestamp->format('Y-m-d'));
 
         foreach ($groupedByDate as $date => $dayEntries) {

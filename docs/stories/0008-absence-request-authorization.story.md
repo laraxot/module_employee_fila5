@@ -8,7 +8,7 @@ updated: 2026-10-29
 tags: [bmad, authorization, policy, filament, absence-request, security]
 qmd: "employee absence request policy authorization manage approve reject viewAny filament get_authorization_response status user_id form"
 related:
-  - ./mobile-ux-pass.story.md
+  - ./0007-mobile-ux-pass.story.md
   - ../business-logic-security.md
   - ../../../Xot/app/Models/Policies/XotBasePolicy.php
 ---
@@ -17,7 +17,7 @@ related:
 
 ## Richiesta
 
-Nata dalla passata UX mobile (`mobile-ux-pass.story.md`): rendere facile chiedere un permesso da telefono ha riportato a galla che un dipendente poteva impostare da solo la propria richiesta come «Approvata». Scopo: chi chiede puo' solo chiedere (e ritirare finche' e' in attesa), chi decide e' una regola esplicita, non un effetto collaterale.
+Nata dalla passata UX mobile (`0007-mobile-ux-pass.story.md`): rendere facile chiedere un permesso da telefono ha riportato a galla che un dipendente poteva impostare da solo la propria richiesta come «Approvata». Scopo: chi chiede puo' solo chiedere (e ritirare finche' e' in attesa), chi decide e' una regola esplicita, non un effetto collaterale.
 
 ## Cosa si e' scoperto (verificato nel codice, non supposto)
 

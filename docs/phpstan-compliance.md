@@ -54,4 +54,4 @@ The module maintains high standards:
 La soglia `typeCoverage.paramTypeCoverage` (99 %) e' calcolata sull'**intero** albero `Modules`, non sul singolo modulo:
 verificare sempre col run full-tree (`phpstan analyse Modules`). Regola per Employee: ogni closure/scope tipizza il
 parametro col tipo reale (`WorkHour`, `Collection`, `Builder`, `float`); `mixed` solo per state Filament. Dettagli e tabella:
-[stories/7.1.phpstan-paramtype-coverage.story.md](stories/7.1.phpstan-paramtype-coverage.story.md).
+[stories/0001-phpstan-paramtype-coverage.story.md](stories/0001-phpstan-paramtype-coverage.story.md).

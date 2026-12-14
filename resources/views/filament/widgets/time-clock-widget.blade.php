@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 ?>
 {{--
-    Mobile-first (story docs/stories/mobile-ux-pass.story.md).
+    Mobile-first (story docs/stories/0007-mobile-ux-pass.story.md).
     Il pannello non ha un tema Tailwind: le utility (flex, gap-6, h-24, text-5xl...) non esistono nel
     CSS compilato di Filament, quindi qui si usa CSS nativo inline. `auto-fit/minmax` mette i tre
     blocchi in colonna su telefono e in riga da ~50 rem in su, senza media query.
