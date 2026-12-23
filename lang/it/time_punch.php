@@ -20,9 +20,4 @@ return [
         'stop' => 'Finisci lavoro',
         'approve' => 'Approva le ore',
     ],
-    'states' => [
-        'open' => 'Sta lavorando',
-        'closed' => 'Da approvare',
-        'approved' => 'Ore approvate',
-    ],
 ];

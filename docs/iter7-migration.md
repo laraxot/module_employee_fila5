@@ -16,6 +16,13 @@ copiata la struttura piatta.
 - `TimeApproval`: in sorgente solo nel glossario, nessun modello.
   Implementata come convalida sulla timbratura chiusa
   (`approved_by_user_id`, `approved_at`, `ApproveTimePunchAction`).
+  Stato timbratura: `TimePunchStateEnum` (prototipo Laraxot
+  `HasColor/HasIcon/HasLabel` + `EnumTrait`, valori
+  `open/closed/approved` derivati dai timestamp, nessuna colonna
+  stato), label/colore/icona/descrizione in
+  `lang/{it,en}/time_punch_state_enum.php`, mai stringhe hardcoded.
+  `EmployeeDocument.kind` resta testo libero nullable: in sorgente
+  nessun insieme finito di valori, quindi non e' un enum.
 - Ferie/assenze: gia' presenti nel modulo (`AbsenceRequest` con
   azioni approve/reject), non duplicate. Presenze giornaliere iTER7
   (`Attendance`) coperte da `TimeEntry`/`WorkHour` esistenti.

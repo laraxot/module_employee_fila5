@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Modules\Employee\Enums\TimePunchStateEnum;
 
 /**
  * Timbratura su commessa con convalida ore (TimeApproval).
@@ -51,14 +52,24 @@ final class TimePunch extends Model
         return $this->belongsTo(Employee::class);
     }
 
+    /** Stato derivato: approvata > chiusa (da approvare) > aperta. */
+    public function state(): TimePunchStateEnum
+    {
+        return match (true) {
+            $this->approved_at !== null => TimePunchStateEnum::Approved,
+            $this->ended_at !== null => TimePunchStateEnum::Closed,
+            default => TimePunchStateEnum::Open,
+        };
+    }
+
     public function isOpen(): bool
     {
-        return $this->ended_at === null;
+        return $this->state() === TimePunchStateEnum::Open;
     }
 
     public function isApproved(): bool
     {
-        return $this->approved_at !== null;
+        return $this->state() === TimePunchStateEnum::Approved;
     }
 
     /** Minuti lavorati; null finche' la timbratura e' aperta. */
