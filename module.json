@@ -1,8 +1,21 @@
 {
     "name": "Employee",
     "alias": "employee",
-    "description": "Gestione dipendenti e risorse umane del sistema",
-    "keywords": ["employee", "hr", "human resources", "staff", "personnel"],
+    "description": "Modulo Employee Laraxot: personale unico con dipendenti, reparti, ruoli, timbrature, ore di lavoro, ferie e permessi. Laravel 13, Filament 5.",
+    "keywords": [
+        "employees",
+        "personale",
+        "attendance",
+        "time-tracking",
+        "leave-management",
+        "work-hours",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "filament-5",
+        "laraxot",
+        "php"
+    ],
     "priority": 0,
     "providers": [
         "Modules\\Employee\\Providers\\EmployeeServiceProvider",

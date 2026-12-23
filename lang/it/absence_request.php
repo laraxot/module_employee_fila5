@@ -10,5 +10,5 @@ return [
     'types' => ['vacation' => 'Ferie', 'leave' => 'Permesso', 'sick' => 'Malattia', 'injury' => 'Infortunio'],
     'statuses' => ['pending' => 'In attesa', 'approved' => 'Approvata', 'rejected' => 'Rifiutata'],
     'actions' => ['approve' => 'Approva', 'reject' => 'Rifiuta'],
-    'navigation' => ['group' => 'absence request.navigation', 'label' => 'absence request.navigation'],
+    'navigation' => ['group' => 'Presenze e Assenze', 'label' => 'Richieste di assenza'],
 ];
