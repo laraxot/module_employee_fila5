@@ -1,65 +1,58 @@
-# 👨‍💼 Employee
+# Employee — le persone della ditta: squadre, ore, ferie
 
-[![Stars](https://img.shields.io/github/stars/laraxot/module_employee_fila5?style=plastic&color=yellow)]()
-[![Forks](https://img.shields.io/github/forks/laraxot/module_employee_fila5?style=plastic&color=green)]()
-[![Issues](https://img.shields.io/github/issues/laraxot/module_employee_fila5?style=plastic&color=red)]()
-[![License](https://img.shields.io/github/license/laraxot/module_employee_fila5?style=plastic&color=blue)]()
-[![Last Commit](https://img.shields.io/github/last-commit/laraxot/module_employee_fila5?style=plastic&color=purple)]()
-[![Release](https://img.shields.io/github/v/release/laraxot/module_employee_fila5?style=plastic&color=orange&display_name=release)]()
-[![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge)](https://php.net/)
-[![Filament](https://img.shields.io/badge/Filament-5-ffab00?style=for-the-badge)](https://filamentphp.com/)
-[![Laravel](https://img.shields.io/badge/Laravel-13-red?style=for-the-badge)](https://laravel.com/)
-[![Architecture](https://img.shields.io/badge/Architecture-Modular-purple?style=plastic)]()
-]()
+Modulo Laraxot per Laravel 13 e Filament 5.
 
-> **Gestione dipendenti e operativi**  
-> Anagrafica, timbrature, ferie, permessi e gestione operativi.
+## Scopo: perché esiste
 
-## 🎯 La Visione
+Una ditta è le sue persone: chi c'è in squadra, chi è in ferie, quante
+ore ha lavorato su una commessa. Employee è l'unico mattoncino del
+personale: anagrafica dipendenti, struttura in reparti e ruoli,
+timbrature e assenze stanno qui, in un solo posto. Non esiste un
+modulo HR separato con una seconda anagrafica dipendenti: HR deve
+diventare Employee.
 
-Crediamo che il software debba essere **chiaro, modulare e potente**. Ogni modulo è stato pensato per risolvere problemi reali con soluzioni eleganti.
+## Cosa fa
 
-## Perché esiste questo modulo?
+Verificato nel codice (`app/Models`, `app/Actions`):
 
-**Anagrafica, timbrature, ferie, permessi e gestione operativi.**
+- Modelli `Employee`, `Department`, `Position`: dipendenti, reparti
+  e posizioni/ruoli.
+- Ore e timbrature: `TimeEntry`, `TimeRecord`, `WorkHour`, con
+  `BuildWorkHoursForRangeAction`, `BuildWeeklyTimeTableAction`,
+  `BuildTimelineVisualizationAction`, `ExportTimeDataAction` e
+  action in `app/Actions/TimeTracking`.
+- Assenze: `AbsenceRequest` con `CreateAbsenceRequestAction`,
+  `ApproveAbsenceRequestAction`, `RejectAbsenceRequestAction`.
+- `GetCurrentEmployeeDataAction`: dati del dipendente corrente.
+- Pannello Filament (`app/Filament` con Resources, Pages, Widgets).
 
-In un mondo dove la complessità è l'avere, abbiamo scritto codice semplice. Questo modulo non è solo una libreria: è una **promessa di qualità** mantenuta.
+## Confini: cosa non fa
 
-## 🧘 I Principi Zen (e la nostra filosofia)
+- Non è l'account di accesso: login e permessi stanno in **User**;
+  Employee è la persona in ditta, collegata all'utente.
+- Non gestisce la commessa: assegnazioni e avanzamento stanno in
+  **WorkOrder**; Employee fornisce persone e ore.
+- Non fa paghe e contributi: export ore per il consulente del lavoro,
+  niente cedolini.
+- Da verificare: documenti dipendente, formazione e visite mediche
+  (oggi in HR) sono da fondere qui; nel codice attuale non ci sono
+  ancora quei modelli.
 
-1. **Semplicità vince sulla complessità** - Il codice chiaro è più potente di mille righe di commenti.
-2. **Modulare è dare vita** - Ogni pezzo può vivere da solo, ma insieme diventa un universo.
-3. **Documentare è onniscienza** - La mancanza di documentazione è la paura del futuro.
-4. **Testare è fidarsi** - Non fidarsi del proprio codice è fidarsi del caos.
-5. **Rifattorizzare è crescere** - Lentamente, incrementalmente, diventiamo migliori.
+## Installazione come submodule Laraxot
 
-## 💎 Le sue Superpoteri
+```bash
+git submodule add git@github.com:laraxot/module_employee_fila5.git laravel/Modules/Employee
+```
 
-- **Architettura modulare** - Separazione netta tra logica di business e presentazione
-- **PHPStan Level 10** - Massima sicurezza tipizzazione
-- **PSR-12** - Codice che parla lo stesso linguaggio del mondo
-- **Filament 5** - Admin panel d'eccellenza
-- **XotBase** - Pattern consolidati che funzionano
+Poi va attivato in `laravel/modules_statuses.json`
+(`"Employee": true`) e si eseguono le migrazioni del modulo.
+Namespace: `Modules\Employee\`.
 
-## 📖 Documentazione
+## Stack
 
-| Lingua | Link |
-|--------|------|
-| 🇮🇹 Presentazione | Questo file (`README.md`) |
-| 🇬🇧 Business card | [docs/readme-en.md](./docs/readme-en.md) |
-| 📚 Wiki tecnica | [./docs/wiki/](./docs/) |
-| 🎯 Esempi | [docs/examples/](./docs/examples/) |
+Laravel 13, Filament 5, PHP 8.3+, pattern Laraxot/XotBase.
 
-## 🔧 Tecnologie chiave
+## Documentazione
 
-**Stack principale:** Laravel 13, Filament 5, XotBase, Biometrics
-
-**Keywords:** Employees, HR, Payroll
-
-## 🚀 Pronte all'uso
-
-Importa, installa, configura. Il resto ci penseremo noi.
-
----
-
-**Modulo** `Employee` · **Laraxot** · PHPStan 10 · Filament 5
+- [docs/](docs/) nella repo: indice, filosofia, architettura, ADR,
+  contratti e specifiche del modulo.
