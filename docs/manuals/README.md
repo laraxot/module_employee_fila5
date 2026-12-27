@@ -75,3 +75,9 @@ Employee.
 Gli screenshot sono solo reali: quelli esistenti sono referenziati,
 gli altri sono elencati come da catturare in ogni manuale. Nessun
 mockup.
+
+## Ospite non loggato e cap docs
+
+- [Ospite non loggato (guest)](guest.md)
+
+Regola: `docs/` max 100 file `.md` ricorsivi e 10 sottocartelle ricorsive; guard `scripts/check-docs-cap.php` da eseguire prima di ogni push che tocca `docs/`.
