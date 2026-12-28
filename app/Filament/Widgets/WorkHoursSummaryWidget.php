@@ -23,7 +23,6 @@ class WorkHoursSummaryWidget extends XotBaseSchemaWidget
         $startOfWeek = now()->startOfWeek();
         $endOfWeek = now()->endOfWeek();
 
-        /** @var int $employeeId */
         $employeeId = (string) (Auth::id() ?? '');
 
         $workHours = WorkHour::query()

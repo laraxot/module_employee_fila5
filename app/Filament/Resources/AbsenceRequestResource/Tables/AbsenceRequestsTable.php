@@ -57,7 +57,7 @@ class AbsenceRequestsTable extends XotBaseResourceTable
     {
         return [
             // Telefono: la card mostra chi, che tipo, dal/al, stato; id e decisore compaiono da `md`.
-            'id' => IDColumn::make('id')->sortable()->searchable()->visibleFrom('md'),
+            'id' => IDColumn::make('id')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
             'user.name' => TextColumn::make('user.name')
                 ->label(__('employee::absence_request.fields.user'))
                 ->sortable()

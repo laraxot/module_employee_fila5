@@ -19,7 +19,7 @@ class WorkHoursTable extends XotBaseResourceTable
         return [
             // Telefono: sotto `sm` ogni riga e' una card (HasXotTable::stackedOnMobile) con una riga per colonna.
             // Restano chi, cosa, quando, stato; il resto compare da `md` (la ricerca per id/luogo funziona comunque).
-            'id' => IDColumn::make('id')->visibleFrom('md'),
+            'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true),
             'employee.name' => TextColumn::make('employee.name'),
             'type' => TextColumn::make('type')
                 ->badge(),
