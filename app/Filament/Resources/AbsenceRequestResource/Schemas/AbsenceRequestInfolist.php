@@ -17,8 +17,8 @@ final class AbsenceRequestInfolist extends XotBaseResourceInfolist
     {
         return [
             'user.name' => TextEntry::make('user.name')->label(__('employee::absence_request.fields.user')),
-            'type' => TextEntry::make('type')->label(__('employee::absence_request.fields.type')),
-            'status' => TextEntry::make('status')->label(__('employee::absence_request.fields.status')),
+            'type' => TextEntry::make('type')->formatStateUsing(static fn (string $state): string => __("employee::absence_request.types.{$state}"))->label(__('employee::absence_request.fields.type')),
+            'status' => TextEntry::make('status')->formatStateUsing(static fn (string $state): string => __("employee::absence_request.statuses.{$state}"))->label(__('employee::absence_request.fields.status')),
             'starts_at' => TextEntry::make('starts_at')->label(__('employee::absence_request.fields.starts_at'))->dateTime(),
             'ends_at' => TextEntry::make('ends_at')->label(__('employee::absence_request.fields.ends_at'))->dateTime(),
             'notes' => TextEntry::make('notes')->label(__('employee::absence_request.fields.notes')),
