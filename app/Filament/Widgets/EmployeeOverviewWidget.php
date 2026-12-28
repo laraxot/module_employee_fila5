@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Modules\Employee\Filament\Widgets;
 
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Auth;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Support\Facades\Auth;
 use Modules\Employee\Models\Employee;
 use Modules\Employee\Models\WorkHour;
 use Modules\Xot\Filament\Widgets\XotBaseStatsOverviewWidget;

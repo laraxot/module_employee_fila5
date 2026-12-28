@@ -5,6 +5,9 @@ declare(strict_types=1);
 use Carbon\CarbonImmutable;
 use Modules\Employee\Enums\TimePunchStateEnum;
 use Modules\Employee\Models\TimePunch;
+use Modules\Employee\Tests\TestCase;
+
+uses(TestCase::class);
 
 // Migrazione iTER7 -> Employee: logica pura, senza database.
 test('timbratura chiusa calcola minuti e costo manodopera', function (): void {

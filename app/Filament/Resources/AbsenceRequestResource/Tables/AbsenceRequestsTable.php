@@ -11,6 +11,7 @@ use Filament\Tables\Columns\TextColumn;
 use Illuminate\Support\Facades\Auth;
 use Modules\Employee\Actions\ApproveAbsenceRequestAction;
 use Modules\Employee\Actions\RejectAbsenceRequestAction;
+use Modules\Employee\Enums\AbsenceRequestStatusEnum;
 use Modules\Employee\Models\AbsenceRequest;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
@@ -30,7 +31,7 @@ class AbsenceRequestsTable extends XotBaseResourceTable
             ->color('success')
             ->authorize('approve')
             ->requiresConfirmation()
-            ->visible(static fn (AbsenceRequest $record): bool => $record->status === \Modules\Employee\Enums\AbsenceRequestStatusEnum::PENDING->value)
+            ->visible(static fn (AbsenceRequest $record): bool => $record->status === AbsenceRequestStatusEnum::PENDING->value)
             ->action(function (AbsenceRequest $record): void {
                 app(ApproveAbsenceRequestAction::class)->execute($record, (string) Auth::id());
             });
@@ -41,7 +42,7 @@ class AbsenceRequestsTable extends XotBaseResourceTable
             ->color('danger')
             ->authorize('reject')
             ->requiresConfirmation()
-            ->visible(static fn (AbsenceRequest $record): bool => $record->status === \Modules\Employee\Enums\AbsenceRequestStatusEnum::PENDING->value)
+            ->visible(static fn (AbsenceRequest $record): bool => $record->status === AbsenceRequestStatusEnum::PENDING->value)
             ->action(function (AbsenceRequest $record): void {
                 app(RejectAbsenceRequestAction::class)->execute($record, (string) Auth::id());
             });
@@ -77,9 +78,9 @@ class AbsenceRequestsTable extends XotBaseResourceTable
                 ->label(__('employee::absence_request.fields.status'))
                 ->badge()
                 ->colors([
-                    'warning' => \Modules\Employee\Enums\AbsenceRequestStatusEnum::PENDING->value,
-                    'success' => \Modules\Employee\Enums\AbsenceRequestStatusEnum::APPROVED->value,
-                    'danger' => \Modules\Employee\Enums\AbsenceRequestStatusEnum::REJECTED->value,
+                    'warning' => AbsenceRequestStatusEnum::PENDING->value,
+                    'success' => AbsenceRequestStatusEnum::APPROVED->value,
+                    'danger' => AbsenceRequestStatusEnum::REJECTED->value,
                 ])
                 ->formatStateUsing(fn (string $state): string => __("employee::absence_request.statuses.{$state}"))
                 ->sortable(),

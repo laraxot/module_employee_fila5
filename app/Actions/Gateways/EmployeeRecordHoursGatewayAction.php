@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Employee\Actions\Gateways;
 
-use Modules\WorkOrder\Actions\RecordWorkedMinutesAction;
 use Modules\Employee\Actions\Gateways\Concerns\MapsGatewaySchema;
+use Modules\WorkOrder\Actions\RecordWorkedMinutesAction;
 
 /**
  * Operazione proprietaria employee.record_hours (outbox

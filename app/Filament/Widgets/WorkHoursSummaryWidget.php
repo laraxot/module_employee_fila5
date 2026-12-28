@@ -18,7 +18,6 @@ class WorkHoursSummaryWidget extends XotBaseSchemaWidget
 
     protected int|string|array $columnSpan = 1;
 
-
     public function getViewData(): array
     {
         $startOfWeek = now()->startOfWeek();

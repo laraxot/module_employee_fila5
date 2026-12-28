@@ -11,8 +11,9 @@ use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Illuminate\Support\Facades\Auth;
+use Modules\Employee\Enums\AbsenceRequestStatusEnum;
+use Modules\Employee\Enums\AbsenceRequestTypeEnum;
 use Modules\Employee\Filament\Resources\AbsenceRequestResource;
-use Modules\Employee\Models\AbsenceRequest;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 class AbsenceRequestForm extends XotBaseResourceForm
@@ -38,21 +39,21 @@ class AbsenceRequestForm extends XotBaseResourceForm
                     'type' => Select::make('type')
                         ->label(__('employee::absence_request.fields.type'))
                         ->options([
-                            \Modules\Employee\Enums\AbsenceRequestTypeEnum::VACATION->value => __('employee::absence_request.types.vacation'),
-                            \Modules\Employee\Enums\AbsenceRequestTypeEnum::LEAVE->value => __('employee::absence_request.types.leave'),
-                            \Modules\Employee\Enums\AbsenceRequestTypeEnum::SICK->value => __('employee::absence_request.types.sick'),
-                            \Modules\Employee\Enums\AbsenceRequestTypeEnum::INJURY->value => __('employee::absence_request.types.injury'),
+                            AbsenceRequestTypeEnum::VACATION->value => __('employee::absence_request.types.vacation'),
+                            AbsenceRequestTypeEnum::LEAVE->value => __('employee::absence_request.types.leave'),
+                            AbsenceRequestTypeEnum::SICK->value => __('employee::absence_request.types.sick'),
+                            AbsenceRequestTypeEnum::INJURY->value => __('employee::absence_request.types.injury'),
                         ])
                         ->required(),
 
                     'status' => Select::make('status')
                         ->label(__('employee::absence_request.fields.status'))
                         ->options([
-                            \Modules\Employee\Enums\AbsenceRequestStatusEnum::PENDING->value => __('employee::absence_request.statuses.pending'),
-                            \Modules\Employee\Enums\AbsenceRequestStatusEnum::APPROVED->value => __('employee::absence_request.statuses.approved'),
-                            \Modules\Employee\Enums\AbsenceRequestStatusEnum::REJECTED->value => __('employee::absence_request.statuses.rejected'),
+                            AbsenceRequestStatusEnum::PENDING->value => __('employee::absence_request.statuses.pending'),
+                            AbsenceRequestStatusEnum::APPROVED->value => __('employee::absence_request.statuses.approved'),
+                            AbsenceRequestStatusEnum::REJECTED->value => __('employee::absence_request.statuses.rejected'),
                         ])
-                        ->default(\Modules\Employee\Enums\AbsenceRequestStatusEnum::PENDING->value)
+                        ->default(AbsenceRequestStatusEnum::PENDING->value)
                         ->required()
                         // Lo stato lo decide chi gestisce le richieste (azioni Approva/Rifiuta): una nuova richiesta nasce sempre in attesa.
                         ->visible(static fn (): bool => AbsenceRequestResource::canManageAll()),

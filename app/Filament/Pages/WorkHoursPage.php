@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Employee\Filament\Pages;
 
 use Illuminate\Support\Facades\Auth;
-use Modules\Employee\Models\WorkHour;
 use Modules\Employee\Filament\Widgets\TimeClockWidget;
 use Modules\Employee\Filament\Widgets\WorkHoursBoardWidget;
+use Modules\Employee\Models\WorkHour;
 use Modules\Xot\Filament\Pages\XotBasePage;
 
 class WorkHoursPage extends XotBasePage
