@@ -32,7 +32,7 @@ class AbsenceRequestsTable extends XotBaseResourceTable
             ->requiresConfirmation()
             ->visible(static fn (AbsenceRequest $record): bool => $record->status === \Modules\Employee\Enums\AbsenceRequestStatusEnum::PENDING->value)
             ->action(function (AbsenceRequest $record): void {
-                app(ApproveAbsenceRequestAction::class)->execute($record, (int) Auth::id());
+                app(ApproveAbsenceRequestAction::class)->execute($record, (string) Auth::id());
             });
 
         $actions['reject'] = Action::make('reject')
@@ -43,7 +43,7 @@ class AbsenceRequestsTable extends XotBaseResourceTable
             ->requiresConfirmation()
             ->visible(static fn (AbsenceRequest $record): bool => $record->status === \Modules\Employee\Enums\AbsenceRequestStatusEnum::PENDING->value)
             ->action(function (AbsenceRequest $record): void {
-                app(RejectAbsenceRequestAction::class)->execute($record, (int) Auth::id());
+                app(RejectAbsenceRequestAction::class)->execute($record, (string) Auth::id());
             });
 
         return $actions;

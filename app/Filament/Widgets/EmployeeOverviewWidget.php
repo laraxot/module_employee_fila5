@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Employee\Filament\Widgets;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Modules\Employee\Models\Employee;
 use Modules\Employee\Models\WorkHour;
@@ -36,7 +37,7 @@ class EmployeeOverviewWidget extends XotBaseStatsOverviewWidget
     protected function getStats(): array
     {
         // Cache delle statistiche per 5 minuti per migliorare performance
-        return cache()->remember('employee.overview.stats', 300, function (): array {
+        return cache()->remember('employee.overview.stats.'.Auth::id(), 300, function (): array {
             $today = Carbon::today();
             $thisMonth = Carbon::now()->startOfMonth();
 

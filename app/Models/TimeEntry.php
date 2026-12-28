@@ -15,7 +15,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * Class TimeEntry.
  *
  * @property int $id
- * @property int $employee_id
+ * @property string $employee_id
  * @property Carbon $clock_in
  * @property Carbon|null $clock_out
  * @property Carbon|null $break_start
@@ -31,7 +31,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property string|null $employee_notes
  * @property string|null $supervisor_notes
  * @property string $status
- * @property int|null $approved_by
+ * @property string|null $approved_by
  * @property Carbon|null $approved_at
  * @property string|null $rejection_reason
  * @property array<string, mixed>|null $anomalies

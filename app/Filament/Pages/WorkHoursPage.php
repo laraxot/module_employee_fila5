@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Employee\Filament\Pages;
 
+use Illuminate\Support\Facades\Auth;
+use Modules\Employee\Models\WorkHour;
 use Modules\Employee\Filament\Widgets\TimeClockWidget;
 use Modules\Employee\Filament\Widgets\WorkHoursBoardWidget;
 use Modules\Xot\Filament\Pages\XotBasePage;
@@ -27,21 +29,17 @@ class WorkHoursPage extends XotBasePage
         return (string) __('employee::work_hours_page.title');
     }
 
-    /**
-     * La vista work-hours richiede currentStatus/workHoursToday:
-     * prima nessuno li passava (500 Undefined variable, D 28/12).
-     * Stato onesto dai widget timbratura: senza timbratura oggi = fuori.
-     *
-     * @return array{currentStatus: string, workHoursToday: string}
-     */
+    /** @return array{currentStatus: string, workHoursToday: string} */
     public function getViewData(): array
     {
+        $employeeId = (string) Auth::id();
+        $minutes = (int) round(WorkHour::calculateWorkedHours($employeeId) * 60);
+
         return [
-            'currentStatus' => 'clocked_out',
-            'workHoursToday' => '00:00',
+            'currentStatus' => (string) __('employee::work_hours.page.statuses.'.WorkHour::getCurrentStatus($employeeId)),
+            'workHoursToday' => sprintf('%d:%02d', intdiv($minutes, 60), $minutes % 60),
         ];
     }
-
 
     /**
      * Header widgets.

@@ -20,11 +20,12 @@ use Modules\Xot\Contracts\UserContract;
 class AbsenceRequestPolicy extends UserBasePolicy
 {
     /**
-     * Vede e decide le richieste di tutti. Oggi solo `super-admin` (via `before()`): un ruolo responsabile si aggiunge qui.
+     * Vede e decide le richieste di tutti: chi ha il permesso `Manage:AbsenceRequest` (in Fabrino il titolare)
+     * e `super-admin` via `before()`. Permesso non seminato = no.
      */
-    public function manage(UserContract $_user): bool
+    public function manage(UserContract $user): bool
     {
-        return false;
+        return $user->can('Manage:AbsenceRequest');
     }
 
     public function viewAny(UserContract $_user): bool
@@ -34,7 +35,7 @@ class AbsenceRequestPolicy extends UserBasePolicy
 
     public function view(UserContract $user, AbsenceRequest $absenceRequest): bool
     {
-        return $this->owns($user, $absenceRequest);
+        return $this->owns($user, $absenceRequest) || $this->manage($user);
     }
 
     public function create(UserContract $_user): bool

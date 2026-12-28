@@ -18,7 +18,7 @@ use Modules\Employee\Enums\AbsenceRequestStatusEnum;
  * soggetta ad approvazione/rifiuto da parte di un responsabile.
  *
  * @property int $id
- * @property int $user_id
+ * @property string $user_id
  * @property string $type
  * @property Carbon $starts_at
  * @property Carbon $ends_at

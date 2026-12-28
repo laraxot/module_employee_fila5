@@ -124,6 +124,22 @@ trait MapsGatewaySchema
         return null;
     }
 
+    /**
+     * Id utente del payload: testo, perche' gli utenti hanno chiavi UUID.
+     * Letto come intero ogni chiamata dal telefono veniva rifiutata.
+     *
+     * @param  array<string, mixed>  $payload
+     */
+    protected function payloadUserId(array $payload): ?string
+    {
+        $value = $payload['user_id'] ?? null;
+        if (is_int($value) && $value > 0) {
+            return (string) $value;
+        }
+
+        return is_string($value) && preg_match('/^[A-Za-z0-9-]{1,36}$/', $value) === 1 && $value !== '0' ? $value : null;
+    }
+
     /** @param array<string, mixed> $payload */
     protected function payloadString(array $payload, string $key, int $max = 1000): ?string
     {

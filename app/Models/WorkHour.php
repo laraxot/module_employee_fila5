@@ -18,7 +18,7 @@ use Modules\User\Models\User;
  * Class WorkHour.
  *
  * @property int $id
- * @property int $employee_id
+ * @property string $employee_id
  * @property WorkHourTypeEnum $type
  * @property Carbon $timestamp
  * @property float|null $location_lat
@@ -28,7 +28,7 @@ use Modules\User\Models\User;
  * @property string|null $photo_path
  * @property string|null $notes
  * @property WorkHourStatusEnum $status
- * @property int|null $approved_by
+ * @property string|null $approved_by
  * @property Carbon|null $approved_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -41,7 +41,7 @@ use Modules\User\Models\User;
  * @property-read Profile|null $updater
  *
  * @method static Builder<static>|WorkHour forDate(\Carbon\Carbon $date)
- * @method static Builder<static>|WorkHour forEmployee(int $employeeId)
+ * @method static Builder<static>|WorkHour forEmployee(string $employeeId)
  * @method static Builder<static>|WorkHour newModelQuery()
  * @method static Builder<static>|WorkHour newQuery()
  * @method static Builder<static>|WorkHour ofType(string $type)
@@ -167,7 +167,7 @@ class WorkHour extends BaseModel
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeForEmployee(Builder $query, int $employeeId): Builder
+    public function scopeForEmployee(Builder $query, string $employeeId): Builder
     {
         return $query->where('employee_id', $employeeId);
     }
@@ -234,7 +234,7 @@ class WorkHour extends BaseModel
      */
     public function isClockIn(): bool
     {
-        return $this->type === WorkHourTypeEnum::CLOCK_IN->value;
+        return $this->type === WorkHourTypeEnum::CLOCK_IN;
     }
 
     /**
@@ -242,7 +242,7 @@ class WorkHour extends BaseModel
      */
     public function isClockOut(): bool
     {
-        return $this->type === WorkHourTypeEnum::CLOCK_OUT->value;
+        return $this->type === WorkHourTypeEnum::CLOCK_OUT;
     }
 
     /**
@@ -250,7 +250,7 @@ class WorkHour extends BaseModel
      */
     public function isBreakStart(): bool
     {
-        return $this->type === WorkHourTypeEnum::BREAK_START->value;
+        return $this->type === WorkHourTypeEnum::BREAK_START;
     }
 
     /**
@@ -258,13 +258,13 @@ class WorkHour extends BaseModel
      */
     public function isBreakEnd(): bool
     {
-        return $this->type === WorkHourTypeEnum::BREAK_END->value;
+        return $this->type === WorkHourTypeEnum::BREAK_END;
     }
 
     /**
      * Get the last work hour entry for an employee on a specific date.
      */
-    public static function getLastEntryForEmployee(int $employeeId, ?Carbon $date = null): ?WorkHour
+    public static function getLastEntryForEmployee(string $employeeId, ?Carbon $date = null): ?WorkHour
     {
         $date ??= Carbon::today();
 
@@ -280,7 +280,7 @@ class WorkHour extends BaseModel
     /**
      * Get the next expected action for an employee based on their last entry.
      */
-    public static function getNextAction(int $employeeId, ?Carbon $date = null): string
+    public static function getNextAction(string $employeeId, ?Carbon $date = null): string
     {
         $lastEntry = static::getLastEntryForEmployee($employeeId, $date);
 
@@ -289,18 +289,17 @@ class WorkHour extends BaseModel
         }
 
         return match ($lastEntry->type) {
-            WorkHourTypeEnum::CLOCK_IN->value => WorkHourTypeEnum::BREAK_START->value,
-            WorkHourTypeEnum::BREAK_START->value => WorkHourTypeEnum::BREAK_END->value,
-            WorkHourTypeEnum::BREAK_END->value => WorkHourTypeEnum::CLOCK_OUT->value,
-            WorkHourTypeEnum::CLOCK_OUT->value => WorkHourTypeEnum::CLOCK_IN->value,
-            default => WorkHourTypeEnum::CLOCK_IN->value,
+            WorkHourTypeEnum::CLOCK_IN => WorkHourTypeEnum::BREAK_START->value,
+            WorkHourTypeEnum::BREAK_START => WorkHourTypeEnum::BREAK_END->value,
+            WorkHourTypeEnum::BREAK_END => WorkHourTypeEnum::CLOCK_OUT->value,
+            WorkHourTypeEnum::CLOCK_OUT => WorkHourTypeEnum::CLOCK_IN->value,
         };
     }
 
     /**
      * Validate if a new entry is allowed based on the last entry.
      */
-    public static function isValidNextEntry(int $employeeId, string $type, ?Carbon $date = null): bool
+    public static function isValidNextEntry(string $employeeId, string $type, ?Carbon $date = null): bool
     {
         $expectedAction = static::getNextAction($employeeId, $date);
 
@@ -313,7 +312,7 @@ class WorkHour extends BaseModel
      * @return EloquentCollection<int, WorkHour>
      */
     public static function getTodayEntries(
-        int $employeeId,
+        string $employeeId,
         ?Carbon $date = null,
     ): EloquentCollection {
         $date ??= Carbon::today();
@@ -333,7 +332,7 @@ class WorkHour extends BaseModel
      *
      * @return float Hours worked
      */
-    public static function calculateWorkedHours(int $employeeId, ?Carbon $date = null): float
+    public static function calculateWorkedHours(string $employeeId, ?Carbon $date = null): float
     {
         $entries = static::getTodayEntries($employeeId, $date);
 
@@ -350,22 +349,22 @@ class WorkHour extends BaseModel
                 continue;
             }
             switch ($entry->type) {
-                case WorkHourTypeEnum::CLOCK_IN->value:
+                case WorkHourTypeEnum::CLOCK_IN:
                     $clockInTime = $entry->timestamp;
                     break;
 
-                case WorkHourTypeEnum::BREAK_START->value:
+                case WorkHourTypeEnum::BREAK_START:
                     if ($clockInTime) {
                         $totalMinutes += $clockInTime->diffInMinutes($entry->timestamp);
                     }
                     $clockInTime = null;
                     break;
 
-                case WorkHourTypeEnum::BREAK_END->value:
+                case WorkHourTypeEnum::BREAK_END:
                     $clockInTime = $entry->timestamp; // Resume work
                     break;
 
-                case WorkHourTypeEnum::CLOCK_OUT->value:
+                case WorkHourTypeEnum::CLOCK_OUT:
                     if ($clockInTime) {
                         $totalMinutes += $clockInTime->diffInMinutes($entry->timestamp);
                         $clockInTime = null;
@@ -374,13 +373,18 @@ class WorkHour extends BaseModel
             }
         }
 
+        // Giornata ancora aperta: conta anche il lavoro in corso, fino ad adesso.
+        if ($clockInTime !== null && $clockInTime->isToday()) {
+            $totalMinutes += $clockInTime->diffInMinutes(now());
+        }
+
         return round($totalMinutes / 60, 2);
     }
 
     /**
      * Get the current status for an employee.
      */
-    public static function getCurrentStatus(int $employeeId, ?Carbon $date = null): string
+    public static function getCurrentStatus(string $employeeId, ?Carbon $date = null): string
     {
         $lastEntry = static::getLastEntryForEmployee($employeeId, $date);
 
@@ -389,11 +393,10 @@ class WorkHour extends BaseModel
         }
 
         return match ($lastEntry->type) {
-            WorkHourTypeEnum::CLOCK_IN->value => 'clocked_in',
-            WorkHourTypeEnum::BREAK_START->value => 'on_break',
-            WorkHourTypeEnum::BREAK_END->value => 'clocked_in',
-            WorkHourTypeEnum::CLOCK_OUT->value => 'clocked_out',
-            default => 'not_clocked_in',
+            WorkHourTypeEnum::CLOCK_IN => 'clocked_in',
+            WorkHourTypeEnum::BREAK_START => 'on_break',
+            WorkHourTypeEnum::BREAK_END => 'clocked_in',
+            WorkHourTypeEnum::CLOCK_OUT => 'clocked_out',
         };
     }
 }

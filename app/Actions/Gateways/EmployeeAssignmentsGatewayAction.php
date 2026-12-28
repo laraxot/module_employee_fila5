@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Employee\Actions\Gateways;
 
 use Modules\Employee\Actions\Gateways\Concerns\MapsGatewaySchema;
-use Modules\Employee\Models\Employee;
+use Modules\User\Models\User;
 
 /**
  * Operazione proprietaria employee.assignments: personale unico
@@ -26,42 +26,27 @@ final class EmployeeAssignmentsGatewayAction
     public function execute(array $payload): array
     {
         $teamId = $this->payloadInt($payload, 'team_id');
-        $userId = $this->payloadInt($payload, 'user_id');
+        $userId = $this->payloadUserId($payload);
         $role = $this->canonicalRole($payload['role'] ?? null);
-        if ($teamId === null || $userId === null || $role === null || ! class_exists(Employee::class)) {
+        if ($teamId === null || $userId === null || $role === null) {
             return [];
         }
         $jobId = $payload['job_id'] ?? null;
         if (is_string($jobId) && trim($jobId) !== '') {
             return [];
         }
-        $userColumn = $this->column(Employee::class, ['user_id']);
-        if ($role === 'worker' && $userColumn === null) {
-            return [];
-        }
-        $query = Employee::query();
-        if (! $this->scopeTenant($query, Employee::class, $teamId)) {
-            return [];
-        }
+        // La persona e' la riga users (STI): la ditta e' quella corrente dell'utente.
+        $query = User::query()->where('current_team_id', $teamId)->where('is_active', true);
         if ($role === 'worker') {
-            $query->where($userColumn, $userId);
+            $query->whereKey($userId);
         }
         $items = [];
-        foreach ($query->orderBy('id')->limit(200)->get() as $employee) {
-            $displayName = $this->stringAttribute($employee, ['name', 'full_name', 'display_name']);
-            if ($displayName === null) {
-                $first = $this->stringAttribute($employee, ['first_name']);
-                $last = $this->stringAttribute($employee, ['last_name', 'surname']);
-                $displayName = trim(($first ?? '').' '.($last ?? '')) ?: null;
-            }
-            if ($displayName === null) {
-                return [];
-            }
+        foreach ($query->orderBy('name')->limit(200)->get(['id', 'name']) as $person) {
             $items[] = [
-                'employee_id' => (string) $employee->getKey(),
-                'user_id' => $userColumn === null ? null : $this->intAttribute($employee, [$userColumn]),
-                'display_name' => $displayName,
-                'role_label' => $this->stringAttribute($employee, ['role_label', 'job_title', 'position_name']),
+                'employee_id' => (string) $person->getKey(),
+                'user_id' => (string) $person->getKey(),
+                'display_name' => (string) $person->name,
+                'role_label' => null,
             ];
         }
 

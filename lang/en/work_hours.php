@@ -3,16 +3,9 @@
 declare(strict_types=1);
 
 return [
-    'header' => [
-        'title' => 'Time Entries',
-    ],
-    'timeline' => [
-        'in_progress' => 'In Progress',
-        'no_entries' => 'No time entries',
-    ],
-    'navigation' => [
-        'group' => 'Time Entries',
-    ],
+    'header' => ['title' => 'Time Entries'],
+    'timeline' => ['in_progress' => 'In Progress', 'no_entries' => 'No time entries'],
+    'navigation' => ['group' => 'Team and vehicles', 'label' => 'Working hours', 'icon' => 'heroicon-o-clock', 'sort' => 10],
     'weekly_summary' => 'Weekly Summary',
     'total_hours' => 'Total Hours',
     'days_worked' => 'Days Worked',
@@ -25,11 +18,13 @@ return [
     'sessions' => 'Sessions',
     'no_records_found' => 'No records found',
     'page' => [
-        'current_status' => [
-            'label' => 'Current Status',
+        'statuses' => [
+            'not_clocked_in' => 'Not clocked in yet',
+            'clocked_in' => 'Working',
+            'on_break' => 'On a break',
+            'clocked_out' => 'Day finished',
         ],
-        'hours_today' => [
-            'label' => 'Hours Today',
-        ],
+        'current_status' => ['label' => 'Current Status'],
+        'hours_today' => ['label' => 'Hours Today'],
     ],
 ];

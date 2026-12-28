@@ -3,12 +3,11 @@
 declare(strict_types=1);
 
 return [
-    'navigation' => [
-        'label' => 'Work Hours',
-        'group' => 'Employee Management',
-        'icon' => 'heroicon-o-clock',
-        'sort' => 50,
+    'duplicate' => [
+        'title' => 'Entry already exists',
+        'body' => 'An identical entry already exists for this person at the same time.',
     ],
+    'navigation' => ['label' => 'Time punches', 'group' => 'Team and vehicles', 'icon' => 'heroicon-o-clock', 'sort' => 20],
     'resource' => [
         'label' => 'Time Entry',
         'plural_label' => 'Time Entries',
@@ -84,11 +83,7 @@ return [
             'help' => 'Approval status of the entry',
             'tooltip' => 'Current status of the time entry',
             'description' => 'Approval status by supervisor',
-            'options' => [
-                'pending' => 'Pending',
-                'approved' => 'Approved',
-                'rejected' => 'Rejected',
-            ],
+            'options' => ['pending' => 'Pending', 'approved' => 'Approved', 'rejected' => 'Rejected'],
         ],
         'approved_by' => [
             'label' => 'Approved By',
@@ -111,6 +106,13 @@ return [
             'tooltip' => 'Optional additional comments',
             'description' => 'Notes and comments for the record',
         ],
+        'employee' => [
+            'name' => ['label' => 'Employee'],
+        ],
+        'approvedBy' => [
+            'name' => ['label' => 'Approved by'],
+        ],
+        'created_at' => ['label' => 'Created on'],
     ],
     'actions' => [
         'create' => [
@@ -189,4 +191,5 @@ return [
             'no_pending_approvals' => 'No entries pending approval',
         ],
     ],
+    'model' => ['create' => 'New time punch'],
 ];

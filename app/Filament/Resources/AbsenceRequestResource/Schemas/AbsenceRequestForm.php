@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Employee\Filament\Resources\AbsenceRequestResource\Schemas;
 
+use App\Support\AccountFeatures;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -26,7 +27,7 @@ class AbsenceRequestForm extends XotBaseResourceForm
                 ->schema([
                     'user_id' => Select::make('user_id')
                         ->label(__('employee::absence_request.fields.user'))
-                        ->relationship('user', 'name')
+                        ->options(static fn (): array => AccountFeatures::companyUserOptions(Auth::user()))
                         // Chiedere un permesso da telefono: il dipendente e' gia' chi e' collegato, un campo in meno da compilare.
                         ->default(static fn (): int|string|null => Auth::id())
                         ->searchable()

@@ -20,7 +20,7 @@ return [
     ],
     'navigation' => [
         'label' => 'Timbrature',
-        'group' => 'Gestione Dipendenti',
+        'group' => 'Gestione dipendenti',
         'icon' => 'heroicon-o-clock',
         'sort' => 51,
     ],

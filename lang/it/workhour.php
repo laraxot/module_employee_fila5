@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Ore di Lavoro',
-        'group' => 'Gestione Dipendenti',
+        'label' => 'Ore di lavoro',
+        'group' => 'Gestione dipendenti',
     ],
     'resource' => [
-        'label' => 'Ora di Lavoro',
-        'plural_label' => 'Ore di Lavoro',
-        'navigation_label' => 'Ore di Lavoro',
+        'label' => 'Ora di lavoro',
+        'plural_label' => 'Ore di lavoro',
+        'navigation_label' => 'Ore di lavoro',
     ],
     'fields' => [
         'employee_id' => [
@@ -19,18 +19,18 @@ return [
             'help' => 'Il dipendente a cui appartiene questa voce di orario di lavoro',
         ],
         'type' => [
-            'label' => 'Tipo di Voce',
+            'label' => 'Tipo di voce',
             'placeholder' => 'Seleziona tipo di voce',
             'help' => 'Tipo di voce orario di lavoro',
             'options' => [
                 'clock_in' => 'Entrata',
                 'clock_out' => 'Uscita',
-                'break_start' => 'Inizio Pausa',
-                'break_end' => 'Fine Pausa',
+                'break_start' => 'Inizio pausa',
+                'break_end' => 'Fine pausa',
             ],
         ],
         'timestamp' => [
-            'label' => 'Data e Ora',
+            'label' => 'Data e ora',
             'placeholder' => 'Seleziona data e ora',
             'help' => 'Data e ora della voce orario di lavoro',
         ],
@@ -45,12 +45,12 @@ return [
             'help' => 'Coordinata longitudine GPS',
         ],
         'location_name' => [
-            'label' => 'Nome Località',
-            'placeholder' => 'Ufficio, Casa, Cliente...',
+            'label' => 'Nome località',
+            'placeholder' => 'Ufficio, casa, cliente...',
             'help' => 'Nome descrittivo della località',
         ],
         'device_info' => [
-            'label' => 'Informazioni Dispositivo',
+            'label' => 'Informazioni dispositivo',
             'placeholder' => 'Dettagli dispositivo',
             'help' => 'Informazioni sul dispositivo utilizzato per questa voce',
         ],
@@ -64,18 +64,18 @@ return [
             'placeholder' => 'Seleziona stato',
             'help' => 'Stato di approvazione di questa voce',
             'options' => [
-                'pending' => 'In Attesa',
+                'pending' => 'In attesa',
                 'approved' => 'Approvato',
                 'rejected' => 'Rifiutato',
             ],
         ],
         'approved_by' => [
-            'label' => 'Approvato Da',
+            'label' => 'Approvato da',
             'placeholder' => 'Seleziona approvatore',
             'help' => 'Utente che ha approvato questa voce',
         ],
         'approved_at' => [
-            'label' => 'Approvato Il',
+            'label' => 'Approvato il',
             'placeholder' => 'Data approvazione',
             'help' => 'Data e ora quando questa voce è stata approvata',
         ],
@@ -93,23 +93,23 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Ora di Lavoro',
+            'label' => 'Crea ora di lavoro',
             'success' => 'Voce orario di lavoro creata con successo',
             'error' => 'Impossibile creare la voce orario di lavoro',
         ],
         'edit' => [
-            'label' => 'Modifica Ora di Lavoro',
+            'label' => 'Modifica ora di lavoro',
             'success' => 'Voce orario di lavoro aggiornata con successo',
             'error' => 'Impossibile aggiornare la voce orario di lavoro',
         ],
         'delete' => [
-            'label' => 'Elimina Ora di Lavoro',
+            'label' => 'Elimina ora di lavoro',
             'success' => 'Voce orario di lavoro eliminata con successo',
             'error' => 'Impossibile eliminare la voce orario di lavoro',
             'confirmation' => 'Sei sicuro di voler eliminare questa voce orario di lavoro?',
         ],
         'view' => [
-            'label' => 'Visualizza Ora di Lavoro',
+            'label' => 'Visualizza ora di lavoro',
         ],
         'timeclock' => [
             'label' => 'Timbratura',
@@ -125,12 +125,12 @@ return [
             'error' => 'Impossibile registrare l\'uscita',
         ],
         'break_start' => [
-            'label' => 'Inizia Pausa',
+            'label' => 'Inizia pausa',
             'success' => 'Pausa iniziata con successo',
             'error' => 'Impossibile iniziare la pausa',
         ],
         'break_end' => [
-            'label' => 'Termina Pausa',
+            'label' => 'Termina pausa',
             'success' => 'Pausa terminata con successo',
             'error' => 'Impossibile terminare la pausa',
         ],
@@ -138,10 +138,10 @@ return [
             'label' => 'Aggiorna',
         ],
         'back_to_list' => [
-            'label' => 'Torna alle Ore di Lavoro',
+            'label' => 'Torna alle ore di lavoro',
         ],
         'view_all_entries' => [
-            'label' => 'Visualizza Tutte le Voci',
+            'label' => 'Visualizza tutte le voci',
         ],
     ],
     'filters' => [
@@ -149,32 +149,32 @@ return [
             'label' => 'Dipendente',
         ],
         'entry_type' => [
-            'label' => 'Tipo di Voce',
+            'label' => 'Tipo di voce',
         ],
         'date_range' => [
-            'label' => 'Intervallo di Date',
-            'from_date' => 'Da Data',
-            'to_date' => 'A Data',
+            'label' => 'Intervallo di date',
+            'from_date' => 'Da data',
+            'to_date' => 'A data',
         ],
         'today' => [
-            'label' => 'Solo Oggi',
+            'label' => 'Solo oggi',
         ],
     ],
     'tabs' => [
-        'all' => 'Tutte le Voci',
+        'all' => 'Tutte le voci',
         'today' => 'Oggi',
-        'this_week' => 'Questa Settimana',
+        'this_week' => 'Questa settimana',
         'clock_in' => 'Entrate',
         'clock_out' => 'Uscite',
     ],
     'pages' => [
         'timeclock' => [
-            'title' => 'Timbratura Dipendenti',
+            'title' => 'Timbratura dipendenti',
             'subtitle' => 'Traccia le tue ore di lavoro con un semplice click',
             'heading' => 'Timbratura',
         ],
         'dashboard' => [
-            'title' => 'Dashboard Ore di Lavoro',
+            'title' => 'Dashboard ore di lavoro',
             'subtitle' => 'Panoramica delle ore di lavoro e statistiche',
         ],
     ],
@@ -184,33 +184,33 @@ return [
                 'label' => 'Oggi',
             ],
             'this_week' => [
-                'label' => 'Questa Settimana',
+                'label' => 'Questa settimana',
             ],
             'avg_day' => [
                 'label' => 'Media/Giorno',
             ],
             'work_days' => [
-                'label' => 'Giorni Lavorativi',
+                'label' => 'Giorni lavorativi',
             ],
         ],
         'progress' => [
-            'weekly_progress' => 'Progresso Settimanale',
+            'weekly_progress' => 'Progresso settimanale',
             'target_hours' => ':percentage% di :target h obiettivo',
         ],
         'breakdown' => [
-            'daily_breakdown' => 'Ripartizione Giornaliera',
-            'weekly_breakdown' => 'Ripartizione Settimanale',
+            'daily_breakdown' => 'Ripartizione giornaliera',
+            'weekly_breakdown' => 'Ripartizione settimanale',
         ],
         'recent_entries' => [
-            'title' => 'Voci Recenti',
+            'title' => 'Voci recenti',
             'empty_state' => 'Nessuna voce recente',
         ],
     ],
     'status' => [
-        'not_clocked_in' => 'Non Timbrato',
-        'clocked_in' => 'Timbrato in Entrata',
-        'on_break' => 'In Pausa',
-        'clocked_out' => 'Timbrato in Uscita',
+        'not_clocked_in' => 'Non timbrato',
+        'clocked_in' => 'Timbrato in entrata',
+        'on_break' => 'In pausa',
+        'clocked_out' => 'Timbrato in uscita',
     ],
     'messages' => [
         'validation' => [
@@ -234,25 +234,25 @@ return [
         ],
     ],
     'summary' => [
-        'total_hours_worked' => 'Ore Totali Lavorate',
-        'current_status' => 'Stato Attuale',
-        'total_entries' => 'Voci Totali',
-        'todays_summary' => 'Riepilogo di Oggi',
-        'todays_entries' => 'Voci di Oggi',
+        'total_hours_worked' => 'Ore totali lavorate',
+        'current_status' => 'Stato attuale',
+        'total_entries' => 'Voci totali',
+        'todays_summary' => 'Riepilogo di oggi',
+        'todays_entries' => 'Voci di oggi',
         'last_entry' => 'Ultima voce: :type alle :time',
     ],
     'quick_actions' => [
-        'title' => 'Azioni Rapide',
-        'refresh_data' => 'Aggiorna Dati',
+        'title' => 'Azioni rapide',
+        'refresh_data' => 'Aggiorna dati',
         'time_clock' => 'Timbratura',
-        'view_all' => 'Visualizza Tutte le Voci',
+        'view_all' => 'Visualizza tutte le voci',
     ],
     'dashboard' => [
         'overview' => [
             'label' => 'Panoramica',
         ],
         'period_month' => [
-            'label' => 'Questo Mese',
+            'label' => 'Questo mese',
         ],
         'progress_of_target' => [
             'label' => ':percentage% dell\'obiettivo di :target',

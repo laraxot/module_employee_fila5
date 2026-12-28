@@ -35,7 +35,7 @@ return [
         'tabs' => [
             'all' => 'Tutti',
             'absences' => 'Assenze',
-            'smart_working' => 'Smart Working',
+            'smart_working' => 'Smart working',
             'transfers' => 'Trasferte',
         ],
         'status' => [
@@ -45,7 +45,7 @@ return [
         ],
         'types' => [
             'absence' => 'Assenza',
-            'smart_working' => 'Smart Working',
+            'smart_working' => 'Smart working',
             'transfer' => 'Trasferta',
         ],
         'days' => 'giorni',

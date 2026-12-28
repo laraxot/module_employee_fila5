@@ -20,12 +20,12 @@ use Modules\Employee\Enums\TimePunchStateEnum;
  * (WorkOrder), senza doppia timbratura.
  *
  * @property int $id
- * @property int $employee_id
- * @property int|null $user_id
+ * @property string $employee_id
+ * @property string|null $user_id
  * @property int|null $work_order_id
  * @property CarbonInterface $started_at
  * @property CarbonInterface|null $ended_at
- * @property int|null $approved_by_user_id
+ * @property string|null $approved_by_user_id
  * @property CarbonInterface|null $approved_at
  * @property string|null $notes
  */

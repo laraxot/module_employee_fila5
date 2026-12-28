@@ -32,7 +32,7 @@ return [
     ],
     'tolerance' => [
         'detail' => [
-            'label' => 'Entrata ±15min, Uscita ±15min',
+            'label' => 'Entrata ±15min, uscita ±15min',
         ],
     ],
 ];

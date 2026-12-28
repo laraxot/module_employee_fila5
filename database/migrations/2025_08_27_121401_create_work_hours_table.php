@@ -26,7 +26,9 @@ return new class() extends XotBaseMigration
         $this->tableCreate(static function (Blueprint $table): void {
             $table->id();
 
-            $table->uuid('employee_id');
+            // users.id e' varchar(36): su PostgreSQL una FK uuid -> varchar
+            // viene rifiutata (42804). Stesso tipo della chiave.
+            $table->string('employee_id', 36);
             $table->foreign('employee_id')->references('id')->on('users')->onDelete('cascade');
 
             $table->enum('type', ['clock_in', 'clock_out', 'break_start', 'break_end']);
@@ -47,7 +49,7 @@ return new class() extends XotBaseMigration
 
             $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
 
-            $table->uuid('approved_by')->nullable();
+            $table->string('approved_by', 36)->nullable();
             $table->foreign('approved_by')->references('id')->on('users')->onDelete('set null');
 
             $table->dateTime('approved_at')->nullable();

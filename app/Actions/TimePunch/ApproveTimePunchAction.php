@@ -18,7 +18,7 @@ use Modules\Employee\Models\TimePunch;
  */
 final class ApproveTimePunchAction
 {
-    public function execute(TimePunch $punch, int $approvedByUserId): TimePunch
+    public function execute(TimePunch $punch, string $approvedByUserId): TimePunch
     {
         if ($punch->isOpen()) {
             throw new DomainException('Non si approva una timbratura ancora aperta.');

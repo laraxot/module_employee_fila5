@@ -25,7 +25,7 @@ class WorkHoursSummaryWidget extends XotBaseSchemaWidget
         $endOfWeek = now()->endOfWeek();
 
         /** @var int $employeeId */
-        $employeeId = (int) (Auth::id() ?? 0);
+        $employeeId = (string) (Auth::id() ?? '');
 
         $workHours = WorkHour::query()
             ->where('employee_id', $employeeId)

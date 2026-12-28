@@ -16,7 +16,7 @@ use Modules\Media\Models\Media;
  * permesso dell'autore, adattato ai confini Laraxot (HR -> Employee).
  *
  * @property int $id
- * @property int $employee_id
+ * @property string $employee_id
  * @property int $media_id
  * @property string|null $title
  * @property string|null $kind

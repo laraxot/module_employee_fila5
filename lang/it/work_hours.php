@@ -3,33 +3,28 @@
 declare(strict_types=1);
 
 return [
-    'header' => [
-        'title' => 'Timbrature',
-    ],
-    'timeline' => [
-        'in_progress' => 'In corso',
-        'no_entries' => 'Nessuna timbratura',
-    ],
-    'navigation' => [
-        'group' => 'Timbrature',
-    ],
-    'weekly_summary' => 'Riepilogo Settimanale',
-    'total_hours' => 'Ore Totali',
-    'days_worked' => 'Giorni Lavorati',
-    'avg_hours_per_day' => 'Media Ore Giornaliere',
+    'header' => ['title' => 'Timbrature'],
+    'timeline' => ['in_progress' => 'In corso', 'no_entries' => 'Nessuna timbratura'],
+    'navigation' => ['group' => 'Squadra e mezzi', 'label' => 'Ore di lavoro', 'icon' => 'heroicon-o-clock', 'sort' => 10],
+    'weekly_summary' => 'Riepilogo settimanale',
+    'total_hours' => 'Ore totali',
+    'days_worked' => 'Giorni lavorati',
+    'avg_hours_per_day' => 'Media ore giornaliere',
     'hours' => 'ore',
     'days' => 'giorni',
-    'daily_breakdown' => 'Dettaglio Giornaliero',
+    'daily_breakdown' => 'Dettaglio giornaliero',
     'date' => 'Data',
-    'hours_worked' => 'Ore Lavorate',
+    'hours_worked' => 'Ore lavorate',
     'sessions' => 'Sessioni',
     'no_records_found' => 'Nessun record trovato',
     'page' => [
-        'current_status' => [
-            'label' => 'Status Attuale',
+        'statuses' => [
+            'not_clocked_in' => 'Non hai ancora timbrato',
+            'clocked_in' => 'Al lavoro',
+            'on_break' => 'In pausa',
+            'clocked_out' => 'Giornata finita',
         ],
-        'hours_today' => [
-            'label' => 'Ore Oggi',
-        ],
+        'current_status' => ['label' => 'Situazione adesso'],
+        'hours_today' => ['label' => 'Ore di oggi'],
     ],
 ];

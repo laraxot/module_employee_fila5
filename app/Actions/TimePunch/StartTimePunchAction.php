@@ -18,9 +18,9 @@ use Modules\Employee\Models\TimePunch;
 final class StartTimePunchAction
 {
     public function execute(
-        int $employeeId,
+        string $employeeId,
         ?int $workOrderId = null,
-        ?int $userId = null,
+        ?string $userId = null,
         ?CarbonImmutable $startedAt = null,
     ): TimePunch {
         $open = TimePunch::query()

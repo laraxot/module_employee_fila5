@@ -17,7 +17,7 @@ use Modules\Media\Models\Media;
  * l'attestato e' un file in Media.
  *
  * @property int $id
- * @property int $employee_id
+ * @property string $employee_id
  * @property int|null $media_id
  * @property string $name
  * @property CarbonInterface|null $completed_at
