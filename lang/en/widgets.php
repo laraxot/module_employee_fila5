@@ -3,6 +3,16 @@
 declare(strict_types=1);
 
 return [
+    'overview' => [
+        'total_employees' => 'Employees',
+        'total_employees_desc' => 'Total headcount',
+        'active_today' => 'Present today',
+        'active_today_desc' => 'Clock-ins today',
+        'on_leave' => 'On leave',
+        'on_leave_desc' => 'Approved absences today',
+        'new_this_month' => 'New this month',
+        'new_this_month_desc' => 'Hired this month',
+    ],
     'todo' => [
         'title' => 'To Do',
         'description' => 'HR activities that require your attention',

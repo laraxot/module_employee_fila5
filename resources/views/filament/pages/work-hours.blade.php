@@ -22,6 +22,5 @@ declare(strict_types=1);
             </x-filament::section>
         </div>
 
-        {{ $this->table }}
     </div>
 </x-filament-panels::page>

@@ -11,11 +11,18 @@ use Illuminate\Support\Facades\Gate;
 use Modules\Employee\Filament\Resources\AbsenceRequestResource\Pages;
 use Modules\Employee\Filament\Resources\AbsenceRequestResource\Schemas\AbsenceRequestForm;
 use Modules\Employee\Models\AbsenceRequest;
+use App\Support\Concerns\HasAccountFeatureVisibility;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
 
 class AbsenceRequestResource extends XotBaseResource
 {
+    use HasAccountFeatureVisibility;
+
+    protected const string ACCOUNT_FEATURE_ADMIN = 'admin.absences';
+
+    protected const bool ACCOUNT_FEATURE_ADMIN_DEFAULT = false;
+
     protected static ?string $model = AbsenceRequest::class;
 
     

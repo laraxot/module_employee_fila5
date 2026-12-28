@@ -3,6 +3,16 @@
 declare(strict_types=1);
 
 return [
+    'overview' => [
+        'total_employees' => 'Dipendenti',
+        'total_employees_desc' => 'Totale in organico',
+        'active_today' => 'Presenti oggi',
+        'active_today_desc' => 'Timbrature di oggi',
+        'on_leave' => 'In assenza',
+        'on_leave_desc' => 'Assenze approvate oggi',
+        'new_this_month' => 'Nuovi questo mese',
+        'new_this_month_desc' => 'Assunti nel mese',
+    ],
     'todo' => [
         'title' => 'Cose da fare',
         'description' => 'Attività HR che richiedono la tua attenzione',
